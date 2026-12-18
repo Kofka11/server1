@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="cs"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Veselé Vánoce 🎄</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Georgia', serif;
+        background: linear-gradient(135deg, #071f19, #123d2b, #071f19);
+        color: white;
+        text-align: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 25px;
+        background: rgba(0, 0, 0, 0.3);
+        border-bottom: 2px solid #d4af37;
+    }
+
+    header h1 {
+        color: #e8c65a;
+        font-size: 35px;
+        letter-spacing: 3px;
+    }
+
+    nav {
+        margin-top: 20px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 15px;
+        font-size: 17px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #e8c65a;
+    }
+
+    .hero {
+        padding: 90px 20px;
+    }
+
+    .hero h2 {
+        font-size: 55px;
+        color: #e8c65a;
+        margin-bottom: 20px;
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    }
+
+    .hero p {
+        font-size: 21px;
+        margin-bottom: 30px;
+    }
+
+    .tree {
+        font-size: 110px;
+        margin: 20px;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from {
+            filter: drop-shadow(0 0 5px gold);
+        }
+        to {
+            filter: drop-shadow(0 0 25px gold);
+        }
+    }
+
+    .button {
+        display: inline-block;
+        padding: 15px 35px;
+        background: #b51f2b;
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .button:hover {
+        background: #e8c65a;
+        color: #102b20;
+        transform: scale(1.05);
+    }
+
+    .cards {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        padding: 40px 20px;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        width: 260px;
+        border-radius: 15px;
+        border: 1px solid #d4af37;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    .card h3 {
+        color: #e8c65a;
+        margin-bottom: 15px;
+        font-size: 23px;
+    }
+
+    .card p {
+        line-height: 1.6;
+    }
+
+    .countdown {
+        margin: 50px 20px;
+        font-size: 25px;
+        color: #e8c65a;
+    }
+
+    footer {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 25px;
+        margin-top: 40px;
+        color: #ddd;
+    }
+
+    .snow {
+        position: fixed;
+        top: -10px;
+        color: white;
+        pointer-events: none;
+        animation: fall linear infinite;
+        z-index: 10;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero h2 {
+            font-size: 38px;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 8px;
+        }
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<header> <h1>🎄 Martin Kovář 🎄</h1>
+
+<nav>
+    <a href="#domu">Domů</a>
+    <a href="#tradice">Tradice</a>
+    <a href="#kouzlo">Vánoční kouzlo</a>
+</nav>
+
+
+</header>
+
+<section class="hero" id="domu"> <div class="tree">🎄</div>
+
+<h2>Veselé Vánoce!</h2>
+
+<p>
+    Přejeme vám krásné a pohodové Vánoce plné radosti,
+    lásky, štěstí a splněných přání.
+</p>
+
+<a href="#tradice" class="button">Objev vánoční kouzlo</a>
+
+
+</section>
+
+<section class="cards" id="tradice">
+
+<div class="card">
+    <h3>🎁 Dárky</h3>
+    <p>
+        Vánoce jsou časem obdarovávání.
+        Udělej radost svým blízkým a vykouzli jim úsměv na tváři.
+    </p>
+</div>
+
+<div class="card">
+    <h3>🍪 Cukroví</h3>
+    <p>
+        Perníčky, vanilkové rohlíčky a linecké.
+        Bez vánočního cukroví by to nebyly ty pravé Vánoce!
+    </p>
+</div>
+
+<div class="card">
+    <h3>⭐ Tradice</h3>
+    <p>
+        Zdobení stromečku, zpívání koled a štědrovečerní večeře.
+        To vše patří k vánoční atmosféře.
+    </p>
+</div>
+
+
+</section>
+
+<section class="countdown" id="kouzlo"> <h2>⏰ Odpočítávání do Vánoc</h2> <p id="timer"></p> </section>
+
+<footer> <p>🎄 Veselé Vánoce a šťastný nový rok! 🎄</p> <p>© 2026 Vánoční stránka</p> </footer>
+
+<script> // Odpočítávání do Vánoc function updateTimer() { const now = new Date(); let christmas = new Date(now.getFullYear(), 11, 24); if (now > christmas) { christmas = new Date(now.getFullYear() + 1, 11, 24); } const difference = christmas - now; const days = Math.floor(difference / (1000 * 60 * 60 * 24)); const hours = Math.floor((difference / (1000 * 60 * 60)) % 24); const minutes = Math.floor((difference / (1000 * 60)) % 60); const seconds = Math.floor((difference / 1000) % 60); document.getElementById("timer").innerHTML = days + " dní " + hours + " hodin " + minutes + " minut " + seconds + " sekund"; } setInterval(updateTimer, 1000); updateTimer(); // Animace sněhových vloček function createSnowflake() { const snow = document.createElement("div"); snow.className = "snow"; snow.innerHTML = "❄"; snow.style.left = Math.random() * 100 + "vw"; snow.style.fontSize = (Math.random() * 15 + 10) + "px"; snow.style.opacity = Math.random(); snow.style.animationDuration = (Math.random() * 5 + 5) + "s"; document.body.appendChild(snow); setTimeout(() => { snow.remove(); }, 10000); } setInterval(createSnowflake, 200); </script>
+
+</body> </html>
